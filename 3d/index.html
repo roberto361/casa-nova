@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozinha 3D Casa Nova</title>
+<meta name="claude:search" content="Modelo 3D navegável de uma cozinha americana integrada à copa, montado com as medidas reais do levantamento. Dá para girar, aproximar e escolher vistas prontas da península com cooktop, da bancada com churrasqueira e da copa com mesa redonda. Parece uma maquete eletrônica simples de projeto de interiores.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4efe8,#15120f);--ink:light-dark(#1c1a17,#efe9e2);--soft:light-dark(#6b645c,#a89f94);--wood:#5a3418;--acc:#c4661f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--wood);color:#fff7ef;padding:14px max(3vw,16px);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+h1{font:800 clamp(22px,3vw,32px)/1.05 Outfit,Inter,sans-serif;margin:0}
+header p{margin:2px 0 0;font-size:14px;color:#f1dcc8}
+.views{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid #f1dcc8;background:transparent;color:#fff7ef;font:600 14px Inter,sans-serif;cursor:pointer}
+button[aria-pressed=true]{background:#fff7ef;color:var(--wood)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{flex:1;position:relative;min-height:0}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+aside{position:absolute;left:12px;bottom:12px;max-width:min(360px,calc(100% - 24px));background:light-dark(rgba(255,255,255,.92),rgba(20,18,15,.9));border-radius:8px;padding:10px 12px;font-size:13px}
+aside b{font-size:14px}
+aside ul{margin:6px 0 0;padding-left:18px}
+@media(max-width:600px){aside{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>Cozinha americana em 3D</h1><p>Medidas reais do levantamento · cores e acabamentos ainda a definir · arraste para girar, role para aproximar</p></div>
+ <div class="views" role="group" aria-label="Vistas prontas">
+  <button type="button" id="v1" aria-pressed="true">Da copa</button>
+  <button type="button" id="v2" aria-pressed="false">Da pia</button>
+  <button type="button" id="v3" aria-pressed="false">De cima</button>
+  <button type="button" id="v4" aria-pressed="false">Da área de serviço</button>
+ </div>
+</header>
+<main>
+ <div id="load">Carregando o modelo 3D…</div>
+ <canvas id="c" aria-label="Modelo 3D da cozinha e da copa"></canvas>
+ <aside>
+  <b>O que está no modelo</b>
+  <ul>
+   <li>Península 1,80 × 0,95 com cooktop de indução, coifa de ilha e 3 banquetas</li>
+   <li>Despensa de 1,50 e geladeira side by side</li>
+   <li>Bancada da pia até o canto: churrasqueira, Fischer, cuba e bancada seca</li>
+   <li>Copa: mesa de 1,05 com 4 cadeiras e o armário alto</li>
+  </ul>
+  Paredes da frente ficam transparentes para mostrar o interior.
+ </aside>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const cv=document.getElementById('c');
+if(!window.THREE){document.getElementById('load').textContent='Não foi possível carregar o 3D. Recarregue a página.';}
+else{
+document.getElementById('load').remove();
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
+const S=new THREE.Scene();
+const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+S.background=new THREE.Color(dark?0x15120f:0xf4efe8);
+const cam=new THREE.PerspectiveCamera(50,1,0.05,100);
+const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.495;ctl.minDistance=1;ctl.maxDistance=16;
+S.add(new THREE.HemisphereLight(0xffffff,0xb9a48c,0.85));S.add(new THREE.AmbientLight(0xffffff,0.12));
+const sun=new THREE.DirectionalLight(0xfff2dd,0.8);sun.position.set(6,8,-3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});S.add(sun);
+
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.75});
+const mat={wall:M(0xf3f1ec),floor:M(0xc9c4bc),cab:M(0xf6f4ef),new:M(0xe9efe6),top:M(0x8d8a86),dark:new THREE.MeshStandardMaterial({color:0x1d1d1f,roughness:0.25}),steel:new THREE.MeshStandardMaterial({color:0xbfc3c7,metalness:0.6,roughness:0.35}),wood:M(0x6e3f1f),lwood:M(0xa8703f),stool:M(0xd9c2a3),glass:new THREE.MeshStandardMaterial({color:0x9ccbe8,transparent:true,opacity:0.35,roughness:0.1}),grill:M(0x2a2a2a)};
+// caixa em metros: planta x (leste), z (sul), altura y
+const box=(x0,z0,x1,z1,y0,y1,m,sh=true)=>{const g=new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);const o=new THREE.Mesh(g,m);o.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);o.castShadow=sh;o.receiveShadow=true;S.add(o);return o};
+const KD=2.40,KW=4.42,CW=3.02,Y=KD+3.76,PD=2.59,t=0.12;
+// piso
+box(0,0,KW,KD,-0.02,0,mat.floor,false);box(0,KD,CW,Y,-0.02,0,mat.floor,false);
+// paredes (as que ficam de frente para a câmera viram transparentes)
+const walls=[];const W=(...a)=>{const o=box(...a,mat.wall.clone());walls.push(o);return o};
+W(-t,0,0,Y,0,PD);                         // oeste
+W(0,-t,2.42,0,0,PD);                      // norte (despensa)
+W(KW,0,KW+t,0.25,0,PD);W(KW,1.05,KW+t,KD,0,PD); // leste com janela
+W(KW,0.25,KW+t,1.05,0,1.41);W(KW,0.25,KW+t,1.05,2.21,PD);
+box(KW,0.25,KW+0.02,1.05,1.41,2.21,mat.glass,false);
+W(3.02,KD,KW,KD+t,0,PD);                  // sul da cozinha (atrás da pia)
+W(CW,KD,CW+t,Y,0,PD);                     // leste da copa (interfone)
+W(0,Y,2.10,Y+t,0,PD);W(2.10,Y,CW,Y+t,2.10,PD); // parede do jantar com porta
+// esquadria da área de serviço
+box(2.42,-t,4.39,0,0,0.05,mat.top,false);box(3.30,-t,4.39,0,0,1.0,mat.wall,false);
+box(2.42,-0.06,4.39,-0.04,0,PD,mat.glass,false);
+// despensa / torre
+box(0,0,1.50,0.60,0,2.20,mat.new);
+// geladeira
+box(1.53,0.04,2.37,0.73,0,1.78,mat.steel);
+// bancada oeste
+box(0,0.60,0.58,1.80,0.10,0.87,mat.new);box(0,0.60,0.60,1.80,0.87,0.90,mat.top);
+// península
+box(0,1.80,1.80,2.38,0.10,0.87,mat.new);box(0,1.80,1.80,2.75,0.87,0.90,mat.top);
+box(0.56,1.84,1.34,2.36,0.90,0.905,mat.dark);
+box(0.60,1.78,1.30,1.80,0.15,0.75,mat.dark); // forno/micro, frente para a cozinha
+// coifa de ilha
+box(0.50,1.80,1.40,2.40,1.60,1.68,mat.steel);box(0.83,1.98,1.07,2.22,1.68,2.40,mat.steel);
+// forro (só contorno visual)
+box(0,0,KW,KD,2.40,2.42,new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:0.12}),false);
+// bancada da pia até o canto + bancada seca
+box(3.79,0,KW,KD,0.10,0.87,mat.cab);box(3.77,0,KW,KD,0.87,0.90,mat.top);
+box(3.02,1.80,3.79,KD,0.10,0.87,mat.cab);box(3.02,1.78,3.79,KD,0.87,0.90,mat.top);
+box(3.80,0.06,4.39,0.76,0.90,1.21,mat.grill);   // churrasqueira (tampa fechada)
+box(3.83,0.88,4.34,1.18,0.90,0.91,mat.dark);    // Fischer
+box(3.95,1.28,4.27,1.70,0.86,0.905,mat.steel);  // cuba
+// banquetas
+[0.30,0.90,1.50].forEach(x=>{const g=new THREE.CylinderGeometry(0.19,0.19,0.05,24);const o=new THREE.Mesh(g,mat.stool);o.position.set(x,0.65,2.61);o.castShadow=true;S.add(o);box(x-0.02,2.59,x+0.02,2.63,0,0.63,mat.wood)});
+// mesa e cadeiras
+const TX=1.15,TZ=KD+1.97;
+{const top=new THREE.Mesh(new THREE.CylinderGeometry(0.525,0.525,0.04,40),mat.lwood);top.position.set(TX,0.76,TZ);top.castShadow=true;S.add(top);box(TX-0.05,TZ-0.05,TX+0.05,TZ+0.05,0,0.74,mat.wood)}
+[45,135,225,315].forEach(a=>{const r=a*Math.PI/180,dist=0.71,cx=TX+dist*Math.cos(r),cz=TZ+dist*Math.sin(r);
+ const g=new THREE.Group();const seat=new THREE.Mesh(new THREE.BoxGeometry(0.47,0.05,0.57),mat.lwood);seat.position.y=0.50;
+ const back=new THREE.Mesh(new THREE.BoxGeometry(0.47,0.37,0.04),mat.lwood);back.position.set(0,0.82,0.265);
+ [[-0.2,-0.25],[0.2,-0.25],[-0.2,0.25],[0.2,0.25]].forEach(p=>{const l=new THREE.Mesh(new THREE.BoxGeometry(0.04,0.48,0.04),mat.wood);l.position.set(p[0],0.24,p[1]);g.add(l)});
+ g.add(seat,back);g.position.set(cx,0,cz);g.rotation.y=-Math.atan2(TZ-cz,TX-cx)-Math.PI/2+Math.PI;g.traverse(o=>{o.castShadow=true});S.add(g)});
+// armário alto
+box(0,KD+3.09,2.05,Y,0,PD,mat.wood);
+
+const views={v1:[[2.75,1.65,5.75],[1.3,0.85,1.6]],v2:[[1.2,1.65,0.9],[4.1,0.9,1.2]],v3:[[2.2,9.5,3.4],[2.2,0,3.0]],v4:[[3.4,1.7,-0.9],[1.5,0.9,3.2]]};
+const setV=k=>{const v=views[k];cam.position.set(...v[0]);ctl.target.set(...v[1]);ctl.update();for(const id in views)document.getElementById(id).setAttribute('aria-pressed',id===k)};
+for(const id in views)document.getElementById(id).addEventListener('click',()=>setV(id));
+setV('v1');
+
+const centro=new THREE.Vector3(2.2,1,3);const tmp=new THREE.Vector3();
+const fade=()=>{for(const w of walls){w.getWorldPosition(tmp);const toCam=cam.position.clone().sub(centro).setY(0).normalize();const toW=tmp.clone().sub(centro).setY(0).normalize();const f=toCam.dot(toW)>0.35&&cam.position.y<6;w.material.transparent=f;w.material.opacity=f?0.12:1;w.castShadow=!f}};
+const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+const loop=()=>{ctl.update();fade();R.render(S,cam);requestAnimationFrame(loop)};loop();
+}
+}
+</script>
+</body>
+</html>
