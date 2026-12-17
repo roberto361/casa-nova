@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Nova cozinha e sala</title>
+<meta name="claude:search" content="Painel de projeto de reforma de um apartamento: cozinha americana integrada à copa, sala de TV e jantar, hall do elevador, quartos do casal e dos filhos, quartos de empregada e área de serviço. Mostra plantas atuais e propostas, decisões, aparelhos com medidas de instalação, a capacidade do aquecedor a gás, pendências da obra e as medidas levantadas em cada cômodo. Parece um caderno de obra ou memorial de reforma organizado em uma página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#1c1a17,#efe9e2);--soft:light-dark(#6b645c,#a89f94);--wood:#5a3418;--woodink:#fff7ef;--granite:light-dark(#ecebe8,#24221f);--line:light-dark(#dedad4,#3a3631);--acc:#c4661f;--ok:light-dark(#2d6a8a,#7fc0e0);--wait:light-dark(#9a6b00,#f0c060);--todo:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(24px,3vw,34px);font-weight:800;margin-bottom:18px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--wood);color:var(--woodink)}
+.top p{margin:10px 0 0;max-width:62ch;color:#f1dcc8}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:28px}
+.hero figure{margin:0;background:#fff;border-radius:6px;overflow:hidden}
+.hero img,.gal img{display:block;width:100%;height:auto}
+.hero figcaption{font-size:13px;color:#5d554c;padding:8px 12px;background:#f6f1ea}
+.dec{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dec li{padding:12px 14px;background:rgba(255,255,255,.08);border-radius:6px}
+.dec b{display:block;font-family:Outfit,sans-serif;font-size:18px;color:#fff}
+.dec span{font-size:15px;color:#f1dcc8}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);background:var(--granite);position:sticky;top:0;z-index:2}
+nav a{flex:none;padding:10px 14px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px;background:var(--bg)}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-size:13px;color:var(--soft);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td b{font-weight:600}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;border:1.5px solid currentColor;white-space:nowrap}
+.c-ok{color:var(--ok)}.c-wait{color:var(--wait)}.c-todo{color:var(--todo)}
+.grey{background:var(--granite)}
+.fit{display:grid;gap:10px;margin-top:22px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.track{height:30px;background:var(--line);border-radius:4px;position:relative;overflow:hidden}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding-left:6px;font-size:12px;color:#fff;white-space:nowrap;overflow:hidden}
+.lim{position:absolute;top:-4px;bottom:-4px;border-left:3px solid var(--ink)}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gal figure{flex:0 0 min(560px,88%);scroll-snap-align:start;margin:0;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.gal figcaption{padding:8px 12px;font-size:14px;color:#3d3833;background:#f6f1ea}
+.gbtn{display:flex;gap:8px;margin-bottom:12px}
+button{min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+.big{font-family:Outfit,sans-serif;font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--acc);line-height:1}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-bottom:26px}
+.stat div{border-top:3px solid var(--ink);padding-top:8px}
+.stat small{display:block;font-size:14px;color:var(--soft)}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:12px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+ <div class="in">
+  <h1>Cozinha americana da Casa Nova</h1>
+  <p>A parede entre a copa e a cozinha sai. Entram uma península com cooktop de indução e banquetas, a bancada da pia com churrasqueira a gás e a copa com mesa para 4. Situação em 12/12/2026: projeto em estudo, aguardando o engenheiro.</p>
+  <div class="hero">
+   <figure>
+    <img src="img/proposta.jpg" alt="Planta da proposta: cozinha com despensa, geladeira, bancada, península com cooktop, bancada da pia com churrasqueira, e copa com mesa redonda e quatro cadeiras">
+    <figcaption>Planta vigente (P08), estudo sem escala exata</figcaption>
+   </figure>
+   <ul class="dec" id="dec"></ul>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Seções">
+ <a href="#aparelhos">Aparelhos</a><a href="#pendencias">Pendências</a><a href="#bancada">Bancada da pia</a><a href="#copa">Copa</a><a href="#plantas">Plantas</a><a href="#medidas">Medidas</a><a href="https://claude.ai/artifact/1FrXaYbUmn26EsF8ttY6ad">Ver em 3D</a><a href="#sala">Sala</a><a href="#hall">Hall</a><a href="#quartos-familia">Quartos</a><a href="#quartos">Quartos de empregada</a><a href="#aquecedor">Aquecedor</a>
+</nav>
+
+<section class="band" id="aparelhos">
+ <div class="in">
+  <h2>Aparelhos escolhidos e lista de compras</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Modelo</th><th>Medidas (L × P × A)</th><th>Instalação</th><th>Preço visto</th></tr></thead><tbody id="ap"></tbody></table></div>
+  <p class="note">Medidas tiradas de lojas. Antes de mandar fazer os móveis, conferir no manual de cada aparelho. Ainda sem modelo: forno e micro-ondas de embutir, filtro de água, cuba e 3 banquetas.</p>
+ </div>
+</section>
+
+<section class="band grey" id="pendencias">
+ <div class="in">
+  <h2>Pendências antes da obra</h2>
+  <div class="stat" id="st"></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Item</th><th>Situação</th><th>Com quem</th></tr></thead><tbody id="pd"></tbody></table></div>
+ </div>
+</section>
+
+<section class="band" id="bancada">
+ <div class="in two">
+  <div>
+   <h2>Bancada da pia: a churrasqueira de 4 queimadores cabe exata</h2>
+   <p>A bancada vai até o canto do antigo fogão, com 0,65 m de profundidade. Antes do canto da bancada seca há 1,80 m livres em linha reta, onde entram a churrasqueira com o respiro, o cooktop Fischer e a cuba.</p>
+   <p class="note">Atenção: a janela fica em cima da churrasqueira. A tampa aberta precisa de 51 cm livres acima da bancada, então o peitoril precisa estar a pelo menos 1,41 m do piso.</p>
+  </div>
+  <div class="fit" id="fit" aria-label="Comparação de modelos da churrasqueira no espaço de 1,80 m"></div>
+ </div>
+</section>
+
+<section class="band grey" id="copa">
+ <div class="in">
+  <h2>Copa: mesa de 1,05 m com 4 cadeiras em X</h2>
+  <div class="stat" id="cp"></div>
+  <p>Cadeiras de madeira com encosto de palhinha: 47 cm de largura, 57 de profundidade, 82 de altura e assento a 52 cm. Em X, a 45°, o conjunto ocupa cerca de 1,75 m; em cruz, precisaria de 2,20 m. Com a mesa e as banquetas cheias ao mesmo tempo, fica apertado. Portas de correr no armário alto ajudam.</p>
+ </div>
+</section>
+
+<section class="band" id="plantas">
+ <div class="in">
+  <h2>Plantas</h2>
+  <div class="gbtn"><button type="button" id="prev" aria-label="Planta anterior">Anterior</button><button type="button" id="next" aria-label="Próxima planta">Próxima</button></div>
+  <div class="gal" id="gal">
+   <figure><img src="img/proposta.jpg" alt="Planta proposta"><figcaption>Proposta vigente: cozinha americana com península, churrasqueira e copa com 4 cadeiras</figcaption></figure>
+   <figure><img src="img/atual.jpg" alt="Planta atual"><figcaption>Como está hoje: cozinha e copa separadas pela parede de 1,87 m (tracejado vermelho)</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band grey" id="medidas">
+ <div class="in">
+  <h2>Medidas levantadas</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Onde</th><th>Medida</th></tr></thead><tbody id="md"></tbody></table></div>
+  <p class="note">Pé-direito de 2,59 m. Com o forro de gesso para o duto da coifa, deve cair para cerca de 2,40 m na cozinha.</p>
+ </div>
+</section>
+
+<section class="band top" id="sala">
+ <div class="in">
+  <h2>Sala de TV e jantar</h2>
+  <p>A planta atual está levantada pelas fotos com medição do celular, e a posição dos ambientes foi confirmada em 12/12/2026. A próxima etapa é a parede da TV: pedra clara, porta do corredor em madeira, rack suspenso, TV de 100" e sanca com LED.</p>
+  <div class="hero">
+   <figure>
+    <img src="img/sala_atual.jpg" alt="Planta atual da sala: sala de TV de 6,37 por 5,49 m com janelão, sala de jantar de 4,05 por 2,94 m junto à cozinha, porta de entrada do hall do elevador e passagem para o corredor dos quartos">
+    <figcaption>Planta atual (P01), rascunho em escala aproximada</figcaption>
+   </figure>
+   <ul class="dec" id="sdec"></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band grey" id="sala-medidas">
+ <div class="in">
+  <h2>Medidas da sala</h2>
+  <div class="stat" id="sst"></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Foto</th><th>Onde</th><th>Medida</th></tr></thead><tbody id="smd"></tbody></table></div>
+  <p class="note">Conferência: 6,10 + 4,05 = 10,15 m, contra 10,12 m de total. A diferença de 3 cm deve ser conferida com trena antes da marcenaria. Na cozinha, o pé-direito deu 2,59 m: pode haver forro ou rebaixo, e precisa ser conferido.</p>
+ </div>
+</section>
+
+<section class="band" id="sala-tv">
+ <div class="in two">
+  <div>
+   <h2>Parede da TV: o estudo anterior precisa de ajustes</h2>
+   <p>A elevação feita antes (TV Hisense 100" de 222,9 × 128,4 cm, rack de 320 × 32 × 40 cm, pedra e porta em madeira) fecha nas contas internas, mas três pontos não batem com as fotos.</p>
+   <ul id="saj"></ul>
+  </div>
+  <div>
+   <h2>Pendências da sala</h2>
+   <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Item</th><th>Situação</th></tr></thead><tbody id="spd"></tbody></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band top" id="hall">
+ <div class="in">
+  <h2>Hall do elevador</h2>
+  <p>A planta atual do hall foi montada com as medidas das fotos, conferidas pelo cliente em 12/12/2026. O que aparece tracejado ainda precisa ser medido no local. Por enquanto, não há nenhuma decisão de projeto para o hall.</p>
+  <div class="hero">
+   <figure>
+    <img src="img/hall_atual.jpg" alt="Planta atual do hall do elevador: 1,39 por 1,48 m, porta do elevador de abrir na parede da direita deixando 65 cm de passagem, entrada do apartamento com 85 cm de passagem e 48 cm de parede, e as quatro fotos de medida">
+    <figcaption>Planta atual (I1 v01), estudo sem escala exata</figcaption>
+   </figure>
+   <ul class="dec">
+    <li><b>1,39 × 1,48 m</b><span>A parede do fundo tem 1,39 m e a lateral esquerda tem 1,48 m, olhando da porta do apartamento.</span></li>
+    <li><b>Elevador com porta de abrir</b><span>A folha abre para dentro do hall e deixa 65 cm de passagem. A largura da folha, de uns 74 cm, é estimada.</span></li>
+    <li><b>Entrada do apartamento</b><span>Passagem de 85 cm e 48 cm de parede do lado do hall. Por fora, o contorno da porta de madeira mede 97 × 221 cm, visto da sala.</span></li>
+    <li><b>A medir ou confirmar</b><span>Em qual parede fica o elevador e o vão dele. Os batentes até os cantos. O pé-direito. Os pontos de 2,79 m e 2,54 m. A função do botão. Se o hall é privativo ou área comum.</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band top" id="quartos-familia">
+ <div class="in">
+  <h2>Quartos do casal, do Anthony e do Lorenzo</h2>
+  <p>A planta atual foi montada com os croquis à mão e as respostas do cliente em 16/12/2026. Um corredor de cerca de 1,00 × 5,00 m vai da porta do casal até a porta do Anthony. Do lado da sala ficam a porta da sala de TV, o corredor que vem da sala de jantar e o Lorenzo. O hall do elevador fica mais abaixo, colado nesse corredor do jantar, junto à sala de jantar. Do outro lado ficam o banheiro da suíte, a rouparia, o banheiro social (de frente para o corredor do jantar) e o Anthony. O que aparece tracejado ainda precisa ser medido no local. Por enquanto, não há nenhuma decisão de projeto para os quartos.</p>
+  <div class="hero">
+   <figure>
+    <img src="img/quartos_familia_atual.jpg" alt="Planta atual dos quartos: casal de 4,50 por 3,05 m com armário de 60 cm na parede de 4,50 m, janela para a rua e suíte junto à porta; Anthony de 2,50 por 3,10 m com guarda-roupa de 60 cm; Lorenzo de 4,20 por 3,00 m com armário de 60 cm; os dois com janela para os fundos; corredor de 1,00 m com o banheiro social de um lado e a passagem para a sala do outro">
+    <figcaption>Planta atual (I1 v06), estudo sem escala exata</figcaption>
+   </figure>
+   <ul class="dec">
+    <li><b>Casal 4,50 × 3,05 m</b><span>Mais o armário de 60 cm, ao longo da parede de 4,50 m, encostada na sala de TV. Janela para a rua, na parede de 3,05 m. As portas da suíte e do corredor ficam na mesma parede. Fica quase atrás da parede da TV.</span></li>
+    <li><b>Anthony 2,50 × 3,10 m</b><span>Mais o guarda-roupa de 60 cm. Janela para os fundos. A porta fica no fim do corredor, de frente para o casal.</span></li>
+    <li><b>Lorenzo 4,20 × 3,00 m</b><span>Mais o armário de 60 cm. Janela para os fundos. A porta fica junto ao armário, ao lado do Anthony.</span></li>
+    <li><b>A medir ou confirmar</b><span>Medidas reais do corredor (estimado em 1,00 × 5,00 m). Banheiros, rouparia e o vão ao lado dela. O espaço pequeno entre o Anthony e o banheiro social. Fundo real dos armários. Janelas: largura, altura e posição. Largura das portas (estimadas em 81 cm, como a do corredor da sala). Pé-direito.</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band top" id="quartos">
+ <div class="in">
+  <h2>Quartos de empregada e área de serviço</h2>
+  <p>A planta atual das dependências foi montada com as fotos de medida e as confirmações do cliente em 12/12/2026. São um banheiro e dois quartos de serviço, todos com porta para a área de serviço. Por enquanto, não há nenhuma decisão de projeto para estes cômodos.</p>
+  <div class="hero">
+   <figure>
+    <img src="img/quartos_atual.jpg" alt="Planta atual das dependências: área de serviço com 4,13 m na parede dos acessos, 1,97 m junto à cozinha e 1,44 m no fundo; banheiro de 1,18 por 2,03 m, quarto 1 de 2,02 por 2,32 m com armário de madeira, e quarto 2 do mesmo tamanho, que avança além do fundo da área">
+    <figcaption>Planta atual (I1 v06), estudo sem escala exata</figcaption>
+   </figure>
+   <ul class="dec">
+    <li><b>Dois quartos iguais, sem janela</b><span>Cada um mede cerca de 2,02 × 2,32 m. Recebem luz e ar só pela porta. O quarto 1 tem um armário de madeira; os dois têm maleiro perto do teto e piso de taco.</span></li>
+    <li><b>Ordem a partir da cozinha</b><span>Banheiro, quarto 1 e quarto 2. A parede dos acessos mede 4,13 m, da porta do quarto 2 até o fim do banheiro. O quarto 2 avança além do fundo da área de serviço.</span></li>
+    <li><b>Banheiro 1,18 × 2,03 m</b><span>Medido na linha do teto. Tem box, chuveiro, vaso e porta de veneziana.</span></li>
+    <li><b>Área de serviço</b><span>Cerca de 1,97 m de largura junto à cozinha e 1,44 m depois da mureta. Janelas de 2,19 m, torneira embaixo delas e saída dos fundos na mesma parede, junto ao fundo.</span></li>
+    <li><b>A medir ou confirmar</b><span>Medidas junto ao piso e pé-direito. Largura das portas. Quanto o quarto 2 avança além do fundo. Ventilação dos quartos sem janela, com o engenheiro.</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band grey" id="aquecedor">
+ <div class="in">
+  <h2>Aquecedor a gás: atende 3 banheiros com até 2 chuveiros ao mesmo tempo</h2>
+  <div class="stat">
+   <div><span class="big">~18 L/min</span><small>água quente, calculada pela etiqueta</small></div>
+   <div><span class="big">32,9 kW</span><small>potência nominal, rendimento de 84%</small></div>
+   <div><span class="big">2</span><small>chuveiros ao mesmo tempo, no máximo</small></div>
+  </div>
+  <div class="two">
+   <div>
+    <h3>O aparelho</h3>
+    <p>Rinnai REU-182BR, instantâneo, para gás natural (GN), com chaminé de 130 mm. Fica na área de serviço, junto à mureta. Série 164760299.</p>
+    <p class="note">A ficha técnica deste modelo não foi encontrada no site da Rinnai. A vazão foi calculada com os dados da etiqueta e fica a confirmar com o instalador de gás.</p>
+   </div>
+   <div>
+    <h3>Quanta água quente ele dá</h3>
+    <div class="fit" id="aq"></div>
+    <p class="note">Um chuveiro comum, ligado a aquecedor a gás, gasta de 8 a 12 L/min. A linha preta marca 3 chuveiros de 10 L/min.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="in">Fotos, plantas e o levantamento completo ficam na pasta CASA NOVA do projeto, uma pasta por cômodo. Última atualização: 16/12/2026.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const aq=[['Dia quente (+15 °C)',26],['Dia normal (+20 °C)',20],['Dia frio (+25 °C)',16]];
+document.getElementById('aq').innerHTML=aq.map(a=>`<div class="bar"><span>${esc(a[0])}</span><div class="track"><div class="seg" style="left:0;width:${a[1]/36*100}%;background:var(--acc)">~${a[1]} L/min</div><div class="lim" style="left:${30/36*100}%"></div></div></div>`).join('');
+const dec=[
+ ['Parede do X sai','A parede de 1,87 m entre a copa e a cozinha será demolida, se o engenheiro liberar.'],
+ ['Península 1,80 × 0,95','Cooktop de indução, forno e micro embaixo, coifa de ilha com duto para fora e 3 banquetas do lado da copa.'],
+ ['Bancada da pia até o canto','Churrasqueira a gás de 4 queimadores, cooktop Fischer de 2 bocas, cuba e bancada seca de 1,40 m.'],
+ ['Despensa e geladeira','Torre de 1,50 m e geladeira side by side na parede da área de serviço, que continua separada.'],
+ ['Copa','Mesa redonda de 1,05 m com 4 cadeiras e o armário alto mantido.']];
+document.getElementById('dec').innerHTML=dec.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('');
+
+const ap=[
+ ['Cooktop da península','Electrolux IE80P, indução 4 zonas','78 × 52 × 4,4 cm','Nicho 75 × 49. Circuito exclusivo 220 V','','https://loja.electrolux.com.br/cooktop-de-inducao-4-zonas-unicook-preto-electrolux-ie80p/p?idsku=2004349'],
+ ['Coifa','Electrolux CE9IF, de ilha, 90 cm','89,8 × 60,4; altura de 55 a 105 cm','Duto para fora pelo forro até a janela','','https://loja.electrolux.com.br/coifa-de-ilha-electrolux-90cm-inox-experience-com-inteligencia-artificial-e-alto-poder-succao--ce9if-/p'],
+ ['Geladeira','Electrolux ES4WS, side by side, 481 L','83,6 × 69,3 × 178 cm','Ponto de água para água e gelo na porta','','https://loja.electrolux.com.br/geladeira-electrolux-frost-free-inverter-481l-autosense-e-agua-e-gelo-na-porta-side-by-side-inox-look-es4ws/p'],
+ ['Cooktop da pia','Fischer Fit Line, 2 bocas, gás','30,2 × 51,4 × 12,7 cm','Nicho 26 × 47. GLP ou GN','','https://www.fischer.com.br/cooktop-a-gas-fischer-2-bocas-fit-line-trempe-iron-bivolt/p'],
+ ['Churrasqueira','Gelb Küche Signature, 4 queimadores','69,5 × 59,5 × 52,5 cm','Nicho 67 × 60, respiro 10 cm, bancada de 0,65','R$ 4.409,10 no Pix (Broiler)','https://www.broiler.com.br/produto/churrasqueira-a-gas-gelb-kuche-signature-4-queimadores-150159'],
+ ['Cadeiras da copa (4)','Madeira com encosto de palhinha','47 × 57 × 82 cm','Assento a 52 cm','','https://www.amazon.com.br/dp/B0HN6WZVCY']];
+document.getElementById('ap').innerHTML=ap.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td><a href="${esc(r[5])}">${esc(r[1])}</a></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4]||'a pesquisar')}</td></tr>`).join('');
+
+const pd=[
+ [1,'Espessura da parede do X e se ela é estrutural ou tem água, gás ou fiação','wait','Aguardando','Engenheiro'],
+ [2,'Largura da janela da pia e altura do peitoril (a churrasqueira precisa de 1,41 m)','todo','Medir','Nós'],
+ [3,'Pontos de água: geladeira e filtro (local do filtro a definir)','ok','Vai ser feito','Encanador'],
+ [4,'Diâmetro do duto da coifa e saída na fachada','wait','Aguardando','Manual e condomínio'],
+ [5,'Circuito exclusivo 220 V para o cooktop de indução','ok','Vai ser feito','Eletricista'],
+ [6,'Exaustão da churrasqueira a gás','todo','Avaliar','Instalador'],
+ [7,'Vazão do gás para a churrasqueira e o Fischer, e regra do condomínio','todo','Avaliar','Instalador e condomínio']];
+document.getElementById('pd').innerHTML=pd.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td><span class="chip c-${r[2]}">${esc(r[3])}</span></td><td>${esc(r[4])}</td></tr>`).join('');
+const n=k=>pd.filter(r=>r[2]===k).length;
+document.getElementById('st').innerHTML=[[n('todo'),'para medir ou avaliar'],[n('wait'),'aguardando terceiros'],[n('ok'),'decididos, vão ser feitos']].map(s=>`<div><span class="big">${s[0]}</span><small>${s[1]}</small></div>`).join('');
+
+const L=1.80, fit=[['3 queimadores',0.69],['4 queimadores (escolhida)',0.80],['5 queimadores',0.95]];
+const pct=v=>(v/2.0*100).toFixed(1)+'%';
+document.getElementById('fit').innerHTML=fit.map(f=>{const tot=f[1]+0.40+0.60;return `<div class="bar"><span><b>${esc(f[0])}</b><br>${tot.toFixed(2).replace('.',',')} m ${tot<=L?'cabe':'não cabe'}</span><div class="track"><div class="seg" style="left:0;width:${pct(f[1])};background:#6e3b17">churrasq.</div><div class="seg" style="left:${pct(f[1])};width:${pct(0.40)};background:#3a3a3a">Fischer</div><div class="seg" style="left:${pct(f[1]+0.40)};width:${pct(0.60)};background:#7d8a91">cuba</div><div class="lim" style="left:${pct(L)}" title="limite 1,80 m"></div></div></div>`}).join('')+'<p class="note">Linha preta: limite de 1,80 m antes do canto. A churrasqueira inclui 10 cm de respiro.</p>';
+
+document.getElementById('cp').innerHTML=[['1,00 m','passagem do lado da porta'],['0,25 m','das cadeiras até o armário alto'],['0,75 m','atrás das banquetas'],['3,02 × 3,76','tamanho da copa (m)']].map(s=>`<div><span class="big">${esc(s[0])}</span><small>${esc(s[1])}</small></div>`).join('');
+
+const md=[['Cozinha (aprox.)','4,42 × 2,40 m'],['Copa (aprox.)','3,02 × 3,76 m'],['Pé-direito','2,59 m'],['Parede do X (a demolir)','1,87 m'],['Passagem atual copa–cozinha','1,15 m'],['Parede do armário alto (lado do jantar)','3,02 m'],['Profundidade interna do armário alto','51 cm'],['Parede do interfone','3,76 m + 0,56 m'],['Parede esquerda da copa, até o armário','3,09 m'],['Porta para a sala de jantar','87 cm, retorno de 40 cm'],['Parede da janela (bancada da pia)','2,37 m'],['Volta da pia (futura bancada seca)','1,40 m'],['Canto do antigo fogão até a bancada','1,13 m'],['Altura das bancadas','90 cm'],['Bancada em L do lado da geladeira','2,42 m e 2,41 m'],['Esquadria da área de serviço','1,97 m']];
+document.getElementById('md').innerHTML=md.map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td></tr>`).join('');
+
+const sdec=[
+ ['Sala de TV ≈ 6,37 × 5,49 m','Parede da TV de 6,37 m e janelão de 3 folhas na parede de 5,49 m.'],
+ ['Sala de jantar ≈ 4,05 × 2,94 m','Junto à cozinha (porta de 0,82 m), com passagem para o corredor dos quartos.'],
+ ['Entrada pelo hall do elevador','Porta de 85 cm entre a sala e o hall. Posição confirmada; falta a distância até o canto.'],
+ ['Sanca com LED','Confirmada, como na foto modelo: painel de pedra clara iluminado de cima.']];
+document.getElementById('sdec').innerHTML=sdec.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('');
+
+document.getElementById('sst').innerHTML=[['6,37 m','parede da TV'],['5,49 m','parede do janelão'],['10,12 m','parede oposta, do janelão à cozinha'],['2,75 m','pé-direito no canto do janelão (2,80 na porta da cozinha)']].map(s=>`<div><span class="big">${esc(s[0])}</span><small>${esc(s[1])}</small></div>`).join('');
+
+const smd=[
+ ['M01','Parede da TV, do canto da porta do corredor ao canto do janelão','6,37 m'],
+ ['M02','Porta do corredor, de fora a fora do alizar','81 cm'],
+ ['M03, M04','Parede do janelão, rente ao piso','5,49 m'],
+ ['M03, M04','Pé-direito no canto do janelão','2,75 m'],
+ ['M05','Parede oposta, do janelão até o fim do ripado','6,10 m'],
+ ['M05','Parede oposta inteira, do janelão até a cozinha','10,12 m'],
+ ['M06','Do fim do ripado até o canto da cozinha','4,05 m'],
+ ['Cliente','Parede do jantar do lado do hall, com passagem para o corredor','4,05 m'],
+ ['M07','Entrada pelo hall do elevador: parede e vão da porta','48 cm + 85 cm'],
+ ['M08','Parede branca do lado do hall, com a passagem para o corredor','3,77 m'],
+ ['M09','Parede da porta da cozinha, até o batente direito','2,94 m'],
+ ['M09','Pé-direito junto à porta da cozinha','2,80 m'],
+ ['M10','Do canto até o batente esquerdo da porta da cozinha','2,12 m']];
+document.getElementById('smd').innerHTML=smd.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><b>${esc(r[2])}</b></td></tr>`).join('');
+
+const saj=[
+ ['Pé-direito de 2,75 m, não 2,80','A folga entre o topo da TV e o teto cai de 86,6 para 81,6 cm; com a sanca, fica entre 62 e 67 cm.'],
+ ['Ar-condicionado fora do desenho','O split fica no alto da parede da TV, junto ao janelão, onde entram a pedra e a sanca. Decidir se fica ou se muda de lugar.'],
+ ['Porta do corredor no canto','Ela está colada no canto, sem parede à esquerda. A faixa de madeira fica com cerca de 100 cm, e não 120, e o eixo da TV e do rack se desloca.'],
+ ['Altura da TV (opcional)','Com o centro a 129 cm, a TV fica alta para quem assiste sentado. Dá para baixar a TV e o rack de 10 a 15 cm.']];
+document.getElementById('saj').innerHTML=saj.map(a=>`<li><b>${esc(a[0])}.</b> ${esc(a[1])}</li>`).join('');
+
+const spd=[
+ [1,'Pé-direito no meio da parede da TV','todo','Medir'],
+ [2,'Ar-condicionado: distância do canto e do teto; fica ou muda','todo','Medir e decidir'],
+ [3,'Janelão: largura do vidro, peitoril e topo da janela até o teto','todo','Medir'],
+ [4,'Tomadas, antena e ponto de TV na parede da TV','todo','Medir'],
+ [5,'Ripado: largura e se fica','todo','Medir e decidir'],
+ [6,'Passagem do corredor: posição e largura','todo','Medir'],
+ [7,'Porta de entrada: distância até o canto da parede da TV','todo','Medir'],
+ [8,'Painel de pedra entra mesmo; prateleiras saem; jantar ganha sanca','wait','Decidir']];
+document.getElementById('spd').innerHTML=spd.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td><span class="chip c-${r[2]}">${esc(r[3])}</span></td></tr>`).join('');
+
+const g=document.getElementById('gal');
+const go=d=>{const w=g.firstElementChild.getBoundingClientRect().width+16;g.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+}
+</script>
+</body>
+</html>
